@@ -140,3 +140,9 @@ Apache-2.0 for **Lightweight Charts** usage per TradingView terms. Application c
 ## Disclaimer
 
 This software is for **education and simulation**. It is **not** investment advice. Model outputs mix **facts** (quotes, dates from providers) with **inference** (scores, thesis text). Past backtests do not guarantee future results.
+
+## Risk engine: sector caps and loss lockouts
+
+`RiskEngine.sectorExposureOk()` enforces `maxSectorPct` (previously defined but never checked), and `RiskEngine.lockout()` enforces the daily-loss and weekly-drawdown lockouts from an equity history. Both are pure and covered by `npm test` (node:test via tsx).
+
+Status: the checks and tests are in place; wiring `lockout()` into the scan loop needs periodic equity snapshots, which the schema does not store yet.
