@@ -11,7 +11,8 @@
     "db:push": "node scripts/load-env-run.mjs npx prisma db push",
     "db:seed": "node scripts/load-env-run.mjs npx tsx prisma/seed.ts",
     "db:studio": "node scripts/load-env-run.mjs npx prisma studio",
-    "worker:scan": "tsx workers/scan-runner.ts"
+    "worker:scan": "tsx workers/scan-runner.ts",
+    "test": "tsx --test tests/*.test.ts"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
